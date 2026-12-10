@@ -1,0 +1,554 @@
+[
+    {
+        "key": "mobilenetv2",
+        "name": "MobileNetV2",
+        "train_acc": 100.0,
+        "train_loss": 0.0419,
+        "val_acc": 70.0,
+        "val_loss": 1.0532,
+        "macro_f1": 0.6992,
+        "train_seconds": 63.1,
+        "avg_inf_ms": 1797.7,
+        "size_mb": 20.8,
+        "per_class": {
+            "1000": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+            },
+            "10000": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.857
+            },
+            "2000": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.889
+            },
+            "500": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+            },
+            "5000": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+            }
+        },
+        "cm": [
+            [
+                2,
+                0,
+                0,
+                1,
+                1
+            ],
+            [
+                1,
+                3,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                3,
+                1
+            ],
+            [
+                1,
+                0,
+                1,
+                0,
+                2
+            ]
+        ],
+        "errors": [
+            {
+                "file": "WhatsApp Image 2026-12-09 at 18.22.32 (1).jpeg",
+                "true": "1000",
+                "pred": "5000",
+                "conf": 40.07
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.37.07.jpeg",
+                "true": "5000",
+                "pred": "1000",
+                "conf": 42.04
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.44.49.jpeg",
+                "true": "1000",
+                "pred": "500",
+                "conf": 62.17
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.36.jpeg",
+                "true": "500",
+                "pred": "5000",
+                "conf": 90.75
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 18.21.05.jpeg",
+                "true": "5000",
+                "pred": "2000",
+                "conf": 73.39
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 17.51.35.jpeg",
+                "true": "10000",
+                "pred": "1000",
+                "conf": 50.04
+            }
+        ]
+    },
+    {
+        "key": "efficientnetb0",
+        "name": "EfficientNetB0",
+        "train_acc": 97.5,
+        "train_loss": 0.1151,
+        "val_acc": 65.0,
+        "val_loss": 0.6416,
+        "macro_f1": 0.6278,
+        "train_seconds": 67.1,
+        "avg_inf_ms": 2462.7,
+        "size_mb": 27.67,
+        "per_class": {
+            "1000": {
+                "precision": 0.6,
+                "recall": 0.75,
+                "f1": 0.667
+            },
+            "10000": {
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+            },
+            "2000": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.889
+            },
+            "500": {
+                "precision": 0.5,
+                "recall": 0.25,
+                "f1": 0.333
+            },
+            "5000": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+            }
+        },
+        "cm": [
+            [
+                3,
+                0,
+                0,
+                1,
+                0
+            ],
+            [
+                0,
+                2,
+                1,
+                0,
+                1
+            ],
+            [
+                0,
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                2,
+                1,
+                0,
+                1,
+                0
+            ],
+            [
+                0,
+                1,
+                0,
+                0,
+                3
+            ]
+        ],
+        "errors": [
+            {
+                "file": "WhatsApp Image 2026-12-09 at 17.42.14.jpeg",
+                "true": "500",
+                "pred": "1000",
+                "conf": 66.31
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.39.jpeg",
+                "true": "10000",
+                "pred": "5000",
+                "conf": 48.26
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.37.07.jpeg",
+                "true": "5000",
+                "pred": "10000",
+                "conf": 39.17
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.44.49.jpeg",
+                "true": "1000",
+                "pred": "500",
+                "conf": 66.92
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 20.16.12.jpeg",
+                "true": "500",
+                "pred": "1000",
+                "conf": 43.08
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.36.jpeg",
+                "true": "500",
+                "pred": "10000",
+                "conf": 37.14
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 17.51.35.jpeg",
+                "true": "10000",
+                "pred": "2000",
+                "conf": 42.92
+            }
+        ]
+    },
+    {
+        "key": "resnet50",
+        "name": "ResNet50",
+        "train_acc": 98.75,
+        "train_loss": 0.0494,
+        "val_acc": 85.0,
+        "val_loss": 0.3593,
+        "macro_f1": 0.8444,
+        "train_seconds": 180.7,
+        "avg_inf_ms": 33904.6,
+        "size_mb": 200.84,
+        "per_class": {
+            "1000": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667
+            },
+            "10000": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+            },
+            "2000": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+            },
+            "500": {
+                "precision": 0.6,
+                "recall": 0.75,
+                "f1": 0.667
+            },
+            "5000": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.889
+            }
+        },
+        "cm": [
+            [
+                2,
+                0,
+                0,
+                2,
+                0
+            ],
+            [
+                0,
+                4,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                3,
+                1
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                4
+            ]
+        ],
+        "errors": [
+            {
+                "file": "WhatsApp Image 2026-12-09 at 18.22.32 (1).jpeg",
+                "true": "1000",
+                "pred": "500",
+                "conf": 63.82
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.44.49.jpeg",
+                "true": "1000",
+                "pred": "500",
+                "conf": 53.92
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.36.jpeg",
+                "true": "500",
+                "pred": "5000",
+                "conf": 92.53
+            }
+        ]
+    },
+    {
+        "key": "densenet121",
+        "name": "DenseNet121",
+        "train_acc": 97.5,
+        "train_loss": 0.287,
+        "val_acc": 85.0,
+        "val_loss": 0.7056,
+        "macro_f1": 0.8389,
+        "train_seconds": 223.8,
+        "avg_inf_ms": 23186.2,
+        "size_mb": 33.2,
+        "per_class": {
+            "1000": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+            },
+            "10000": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667
+            },
+            "2000": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.889
+            },
+            "500": {
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.889
+            },
+            "5000": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+            }
+        },
+        "cm": [
+            [
+                4,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                2,
+                1,
+                0,
+                1
+            ],
+            [
+                0,
+                0,
+                4,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                4,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                1,
+                3
+            ]
+        ],
+        "errors": [
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.39.jpeg",
+                "true": "10000",
+                "pred": "5000",
+                "conf": 28.27
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.37.07.jpeg",
+                "true": "5000",
+                "pred": "500",
+                "conf": 39.3
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 17.51.35.jpeg",
+                "true": "10000",
+                "pred": "2000",
+                "conf": 55.79
+            }
+        ]
+    },
+    {
+        "key": "inceptionv3",
+        "name": "InceptionV3",
+        "train_acc": 98.75,
+        "train_loss": 0.0818,
+        "val_acc": 60.0,
+        "val_loss": 0.8096,
+        "macro_f1": 0.5843,
+        "train_seconds": 157.5,
+        "avg_inf_ms": 23765.4,
+        "size_mb": 123.68,
+        "per_class": {
+            "1000": {
+                "precision": 0.667,
+                "recall": 0.5,
+                "f1": 0.571
+            },
+            "10000": {
+                "precision": 0.6,
+                "recall": 0.75,
+                "f1": 0.667
+            },
+            "2000": {
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+            },
+            "500": {
+                "precision": 0.5,
+                "recall": 0.25,
+                "f1": 0.333
+            },
+            "5000": {
+                "precision": 0.5,
+                "recall": 0.75,
+                "f1": 0.6
+            }
+        },
+        "cm": [
+            [
+                2,
+                0,
+                1,
+                0,
+                1
+            ],
+            [
+                0,
+                3,
+                0,
+                0,
+                1
+            ],
+            [
+                0,
+                0,
+                3,
+                1,
+                0
+            ],
+            [
+                1,
+                1,
+                0,
+                1,
+                1
+            ],
+            [
+                0,
+                1,
+                0,
+                0,
+                3
+            ]
+        ],
+        "errors": [
+            {
+                "file": "WhatsApp Image 2026-12-09 at 18.22.32 (1).jpeg",
+                "true": "1000",
+                "pred": "2000",
+                "conf": 54.69
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 17.42.14.jpeg",
+                "true": "500",
+                "pred": "1000",
+                "conf": 56.31
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.39.jpeg",
+                "true": "10000",
+                "pred": "5000",
+                "conf": 75.82
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.37.07.jpeg",
+                "true": "5000",
+                "pred": "10000",
+                "conf": 51.79
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 19.40.36.jpeg",
+                "true": "500",
+                "pred": "10000",
+                "conf": 67.16
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 18.25.22 (4).jpeg",
+                "true": "500",
+                "pred": "5000",
+                "conf": 45.85
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 17.43.09.jpeg",
+                "true": "2000",
+                "pred": "500",
+                "conf": 41.09
+            },
+            {
+                "file": "WhatsApp Image 2026-12-09 at 18.21.00.jpeg",
+                "true": "1000",
+                "pred": "5000",
+                "conf": 70.17
+            }
+        ]
+    }
+]

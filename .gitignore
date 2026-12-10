@@ -1,0 +1,61 @@
+
+# ENVIRONNEMENT PYTHON ET CACHES
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# MODELES EXPERIMENTAUX ET SAUVEGARDES LOCALES
+backup_local/
+models/optimized/
+models/benchmark/
+models/phase5_confirmation/
+models/fcfa_mobilenetv2_v2.keras
+models/fcfa_mobilenetv2_exp_direct.keras
+
+# DATASET ET PHOTOS
+dataset/
+results/contact_sheets/
+results/duplicate_review.jpg
+results/error_analysis_sheet.jpg
+
+# SECRETS ET CONFIGURATIONS LOCALES
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE ET SYSTEME
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# LOGS ET FICHIERS TEMPORAIRES
+*.log
+*.tmp
+
+# ANCIEN MODELE NON UTILISE
+models/fcfa_mobilenetv2.keras
+
+# METADONNEES INTERNES DU DATASET
+results/duplicate_candidates.csv
+results/image_index.csv
+results/misclassified_images.json
+
+# NOTEBOOK VIDE
+notebooks/exploration.ipynb
+
+# Rapports d'audit internes
+results/final_audit/
+
+# Visualisations contenant des images du dataset
+results/phase3_comparison/preprocessing_samples.png

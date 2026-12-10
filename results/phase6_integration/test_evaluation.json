@@ -1,0 +1,135 @@
+{
+    "model_path": "C:\\Users\\Debohi\\Downloads\\fcfa-recognition\\models\\fcfa_resnet50.keras",
+    "test_count": 50,
+    "accuracy_pct": 88.0,
+    "correct_count": 44,
+    "incorrect_count": 6,
+    "macro_f1": 0.8797,
+    "mean_confidence_pct": 89.2,
+    "accepted_at_070_count": 47,
+    "accepted_at_070_pct": 94.0,
+    "selective_accuracy_at_070_pct": 89.36,
+    "avg_inf_ms": 88.22,
+    "confusions_5000_to_10000": 1,
+    "confusions_10000_to_5000": 1,
+    "sample_19_13_57": {
+        "file": "WhatsApp Image 2026-12-09 at 19.13.57.jpeg",
+        "true": "10000",
+        "pred": "10000",
+        "confidence_pct": 75.68,
+        "accepted_at_070": true
+    },
+    "per_class": {
+        "1000": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "support": 10
+        },
+        "10000": {
+            "precision": 0.8182,
+            "recall": 0.9,
+            "f1": 0.8571,
+            "support": 10
+        },
+        "2000": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235,
+            "support": 10
+        },
+        "500": {
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524,
+            "support": 10
+        },
+        "5000": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.8182,
+            "support": 10
+        }
+    },
+    "confusion_matrix": [
+        [
+            9,
+            0,
+            0,
+            1,
+            0
+        ],
+        [
+            0,
+            9,
+            0,
+            0,
+            1
+        ],
+        [
+            0,
+            1,
+            7,
+            0,
+            2
+        ],
+        [
+            0,
+            0,
+            0,
+            10,
+            0
+        ],
+        [
+            0,
+            1,
+            0,
+            0,
+            9
+        ]
+    ],
+    "errors": [
+        {
+            "file": "dataset\\test\\1000\\WhatsApp Image 2026-12-09 at 20.00.26.jpeg",
+            "true_class": "1000",
+            "predicted_class": "500",
+            "confidence_pct": 86.23,
+            "accepted_at_070": true
+        },
+        {
+            "file": "dataset\\test\\10000\\WhatsApp Image 2026-12-09 at 17.51.41.jpeg",
+            "true_class": "10000",
+            "predicted_class": "5000",
+            "confidence_pct": 77.2,
+            "accepted_at_070": true
+        },
+        {
+            "file": "dataset\\test\\2000\\WhatsApp Image 2026-12-09 at 18.21.09 (3).jpeg",
+            "true_class": "2000",
+            "predicted_class": "5000",
+            "confidence_pct": 84.0,
+            "accepted_at_070": true
+        },
+        {
+            "file": "dataset\\test\\2000\\WhatsApp Image 2026-12-09 at 18.21.24.jpeg",
+            "true_class": "2000",
+            "predicted_class": "5000",
+            "confidence_pct": 74.98,
+            "accepted_at_070": true
+        },
+        {
+            "file": "dataset\\test\\2000\\WhatsApp Image 2026-12-09 at 19.34.42.jpeg",
+            "true_class": "2000",
+            "predicted_class": "10000",
+            "confidence_pct": 78.28,
+            "accepted_at_070": true
+        },
+        {
+            "file": "dataset\\test\\5000\\WhatsApp Image 2026-12-09 at 19.37.11.jpeg",
+            "true_class": "5000",
+            "predicted_class": "10000",
+            "confidence_pct": 51.36,
+            "accepted_at_070": false
+        }
+    ]
+}
