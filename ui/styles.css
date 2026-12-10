@@ -142,6 +142,14 @@ footer,
     align-items: center;
 }
 
+.nm-bceao-logo {
+    height: 44px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    display: block;
+}
+
 .nm-scope-badge {
     display: inline-flex;
     align-items: center;

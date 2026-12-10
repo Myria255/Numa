@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import base64
+from functools import lru_cache
 import html
+from pathlib import Path
 from typing import Any
 
 from ui.icons import render_icon
+
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+BCEAO_LOGO_PATH = ASSETS_DIR / "bceao_logo.png"
 
 DENOMINATIONS: tuple[str, ...] = ("500", "1 000", "2 000", "5 000", "10 000")
 DENOMINATION_NAMES: dict[str, str] = {
@@ -59,7 +65,22 @@ def render_brand_lockup() -> str:
     )
 
 
+@lru_cache(maxsize=1)
+def _load_bceao_logo_b64() -> str:
+    if not BCEAO_LOGO_PATH.exists():
+        return ""
+    return base64.b64encode(BCEAO_LOGO_PATH.read_bytes()).decode("ascii")
+
+
 def render_scope_badge() -> str:
+    logo_b64 = _load_bceao_logo_b64()
+    if logo_b64:
+        return (
+            '<div class="nm-scope-wrap">'
+            f'  <img class="nm-bceao-logo" src="data:image/png;base64,{logo_b64}" '
+            '       alt="Logo BCEAO — Banque Centrale des États de l\'Afrique de l\'Ouest" />'
+            '</div>'
+        )
     globe = render_icon("globe", size=12, stroke_width=2.0)
     return (
         '<div class="nm-scope-wrap">'
