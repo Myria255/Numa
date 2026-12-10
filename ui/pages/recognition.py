@@ -17,13 +17,13 @@ from PIL import Image, UnidentifiedImageError
 from predire import predict_banknote
 from ui.components import (
     render_analyzing_result,
+    render_col_label,
     render_detected_result,
     render_empty_result,
     render_error_result,
     render_image_preview,
     render_low_confidence_result,
     render_page_hero,
-    render_section_label,
 )
 
 ALLOWED_EXTENSIONS: list[str] = ["jpg", "jpeg", "png"]
@@ -98,6 +98,13 @@ def _start_analysis() -> None:
         st.session_state.error = None
 
 
+def _clear_uploaded_file() -> None:
+    """Réinitialise proprement le sélecteur de fichier et l'état d'analyse."""
+    st.session_state.uploader_version = st.session_state.get("uploader_version", 0) + 1
+    st.session_state.file_signature = None
+    _reset_analysis_state()
+
+
 def _record_history(filename: str, raw_bytes: bytes, result: dict[str, Any]) -> None:
     entry = {
         "id": f"{datetime.now().timestamp():.6f}",
@@ -112,7 +119,11 @@ def _record_history(filename: str, raw_bytes: bytes, result: dict[str, Any]) -> 
     st.session_state.history.insert(0, entry)
 
 
-def _render_result_panel(has_valid_image: bool) -> None:
+def _render_result_panel(
+    has_valid_image: bool,
+    thumb_b64: str = "",
+    mime_type: str = "image/jpeg",
+) -> None:
     if st.session_state.is_analyzing:
         st.html(render_analyzing_result())
         return
@@ -129,6 +140,8 @@ def _render_result_panel(has_valid_image: bool) -> None:
             render_detected_result(
                 denomination=str(result["denomination"]),
                 confidence=float(result["confidence"]),
+                image_b64=thumb_b64,
+                mime_type=mime_type,
             )
         )
     else:
@@ -141,26 +154,30 @@ def render_page() -> None:
     """Affiche la page principale de reconnaissance."""
     st.html(
         render_page_hero(
-            title="Identifiez votre billet FCFA.",
-            subtitle="Importez une photo du recto ou du verso.",
+            title="Reconnaissance de billets",
+            subtitle="Identifiez instantanément la dénomination d'un billet FCFA.",
+            show_denominations=True,
         )
     )
 
-    col_left, col_right = st.columns([1, 1], gap="large")
+    col_left, col_right = st.columns([1.05, 1.0], gap="large")
 
     raw_bytes: bytes | None = None
     file_suffix = ".jpg"
     filename = ""
+    mime_type = "image/jpeg"
+    image_b64 = ""
     is_valid_image = False
 
     with col_left:
-        st.html(render_section_label("image-up", "Photographie", hint="JPG · JPEG · PNG"))
+        st.html(render_col_label("image-up", "Photographie", right_text="JPG · JPEG · PNG"))
+        uploader_key = f"banknote_uploader_{st.session_state.get('uploader_version', 0)}"
         uploaded_file = st.file_uploader(
-            "Importer une photographie de billet FCFA (JPG, JPEG, PNG)",
+            "Déposez votre photo ici (JPG, JPEG, PNG)",
             type=ALLOWED_EXTENSIONS,
             accept_multiple_files=False,
             label_visibility="collapsed",
-            key="banknote_uploader",
+            key=uploader_key,
         )
 
         if uploaded_file is not None:
@@ -191,27 +208,53 @@ def render_page() -> None:
                     "Fichier image illisible",
                     "Le fichier importé est corrompu ou n'est pas une image valide.",
                 )
-        elif st.session_state.file_signature is not None:
-            st.session_state.file_signature = None
-            _reset_analysis_state()
+        else:
+            if st.session_state.file_signature is not None:
+                st.session_state.file_signature = None
+                _reset_analysis_state()
 
         btn_label = (
-            "Analyse en cours..."
+            "Analyse du billet en cours..."
             if st.session_state.is_analyzing
-            else "Reconnaître le billet"
+            else "Analyser le billet"
         )
-        st.button(
-            btn_label,
-            type="primary",
-            use_container_width=True,
-            disabled=(not is_valid_image) or st.session_state.is_analyzing,
-            on_click=_start_analysis,
-            key="analyze_button",
-        )
+        if uploaded_file is not None:
+            c_run, c_reset = st.columns([2.4, 1.0], gap="small")
+            with c_run:
+                st.button(
+                    btn_label,
+                    type="primary",
+                    use_container_width=True,
+                    disabled=(not is_valid_image) or st.session_state.is_analyzing,
+                    on_click=_start_analysis,
+                    key="analyze_button",
+                )
+            with c_reset:
+                st.button(
+                    "Remplacer",
+                    type="secondary",
+                    use_container_width=True,
+                    disabled=st.session_state.is_analyzing,
+                    on_click=_clear_uploaded_file,
+                    key="replace_file_button",
+                )
+        else:
+            st.button(
+                btn_label,
+                type="primary",
+                use_container_width=True,
+                disabled=True,
+                on_click=_start_analysis,
+                key="analyze_button",
+            )
 
     with col_right:
-        st.html(render_section_label("sparkles", "Résultat"))
-        _render_result_panel(has_valid_image=is_valid_image)
+        st.html(render_col_label("sparkles", "Résultat"))
+        _render_result_panel(
+            has_valid_image=is_valid_image,
+            thumb_b64=image_b64 if is_valid_image else "",
+            mime_type=mime_type,
+        )
 
     if st.session_state.is_analyzing and raw_bytes is not None and is_valid_image:
         try:

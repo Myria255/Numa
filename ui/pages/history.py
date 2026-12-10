@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import streamlit as st
 
-from ui.components import render_history_item, render_page_hero
+from ui.components import (
+    render_history_item,
+    render_history_kpis,
+    render_page_hero,
+)
 from ui.icons import render_icon
 
 FILTER_OPTIONS: list[str] = [
@@ -30,29 +34,68 @@ def render_page() -> None:
     history: list[dict] = st.session_state.get("history", [])
 
     if not history:
-        icon = render_icon("history", size=26, stroke_width=1.75)
+        st.session_state.confirm_clear_history = False
+        icon = render_icon("history", size=24, stroke_width=1.8)
         st.html(
-            '<section class="nm-card">'
-            '  <div class="nm-empty-center">'
+            '<section class="nm-result" style="min-height: 220px;">'
+            '  <div class="nm-center">'
             f'    <div style="color: var(--c-forest);">{icon}</div>'
-            '    <h2 class="nm-empty-title">Aucune analyse</h2>'
+            '    <h2 class="nm-center-title">Aucune reconnaissance effectuée</h2>'
+            '    <p class="nm-center-desc">'
+            "      Analysez un billet depuis l'onglet Reconnaissance pour le retrouver ici."
+            '    </p>'
             '  </div>'
             '</section>'
         )
         return
 
-    col_filter, col_action = st.columns([2, 1], gap="medium")
+    st.html(render_history_kpis(history))
+
+    col_filter, col_action = st.columns([2.2, 1.0], gap="medium", vertical_alignment="center")
     with col_filter:
         selected = st.selectbox(
-            "Filtrer par coupure",
+            "Filtrer par dénomination",
             options=FILTER_OPTIONS,
             label_visibility="collapsed",
             key="history_filter",
         )
     with col_action:
-        if st.button("Vider l'historique", use_container_width=True, key="clear_history"):
-            st.session_state.history = []
-            st.rerun()
+        if not st.session_state.get("confirm_clear_history", False):
+            if st.button(
+                "Vider l'historique",
+                type="secondary",
+                use_container_width=True,
+                key="request_clear_history",
+            ):
+                st.session_state.confirm_clear_history = True
+                st.rerun()
+
+    if st.session_state.get("confirm_clear_history", False):
+        st.html(
+            '<div class="nm-confirm">'
+            "  Voulez-vous vraiment vider l'historique de la session en cours ?"
+            '</div>'
+        )
+        c_confirm, c_cancel, _ = st.columns([1.2, 1.0, 2.0], gap="small")
+        with c_confirm:
+            if st.button(
+                "Confirmer",
+                type="primary",
+                use_container_width=True,
+                key="clear_history",
+            ):
+                st.session_state.history = []
+                st.session_state.confirm_clear_history = False
+                st.rerun()
+        with c_cancel:
+            if st.button(
+                "Annuler",
+                type="secondary",
+                use_container_width=True,
+                key="cancel_clear_history",
+            ):
+                st.session_state.confirm_clear_history = False
+                st.rerun()
 
     filtered = []
     for entry in history:
@@ -68,9 +111,9 @@ def render_page() -> None:
 
     if not filtered:
         st.html(
-            '<section class="nm-card">'
-            '  <div class="nm-empty-center">'
-            '    <p class="nm-empty-sub">Aucune entrée ne correspond à ce filtre.</p>'
+            '<section class="nm-result" style="min-height: 150px;">'
+            '  <div class="nm-center">'
+            '    <p class="nm-center-desc">Aucune entrée pour ce filtre.</p>'
             '  </div>'
             '</section>'
         )
