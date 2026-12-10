@@ -6,6 +6,7 @@ os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 
 import sys
 import json
+import logging
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +31,22 @@ CONFIDENCE_THRESHOLD = 0.70
 
 _MODEL_CACHE = None
 _INFER_FN_CACHE = None
+
+
+def _get_logger():
+    """Retourne un logger console unique sans duplication lors des reruns Streamlit."""
+    log = logging.getLogger("numa")
+    log.setLevel(logging.INFO)
+    if not any(getattr(h, "_numa_console_handler", False) for h in log.handlers):
+        handler = logging.StreamHandler(sys.stdout)
+        handler._numa_console_handler = True
+        handler.setFormatter(logging.Formatter("%(message)s"))
+        log.addHandler(handler)
+    log.propagate = False
+    return log
+
+
+logger = _get_logger()
 
 
 # Chargement du modèle et cache d'inférence
@@ -111,11 +128,13 @@ def predict_banknote(image_path):
     confidence = float(predictions[predicted_index])
 
     predicted_class = class_names[predicted_index]
+    denomination = f"{int(predicted_class):,}".replace(",", " ")
 
     if confidence < CONFIDENCE_THRESHOLD:
 
-        print("\nReprends la photo")
-        print(f"Confiance obtenue : {confidence * 100:.2f} %")
+        logger.info("[NUMA] Prédiction du modèle : %s FCFA", denomination)
+        logger.info("[NUMA] Confiance : %.2f %%", confidence * 100)
+        logger.info("[NUMA] Statut : CONFIANCE INSUFFISANTE — PRÉDICTION NON VALIDÉE")
 
         return {
             "status": "low_confidence",
@@ -125,8 +144,6 @@ def predict_banknote(image_path):
         }
 
     else:
-
-        denomination = f"{int(predicted_class):,}".replace(",", " ")
 
         print(f"\nBillet détecté : {denomination} FCFA")
         print(f"Confiance : {confidence * 100:.2f} %")

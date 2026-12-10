@@ -371,11 +371,17 @@ footer,
     border-color: var(--c-forest) !important;
 }
 
-[data-testid="stFileUploaderDropzoneInstructions"] span,
-[data-testid="stFileUploaderDropzoneInstructions"] small {
+[data-testid="stFileUploaderDropzoneInstructions"] span {
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"] span::before {
+    content: "Formats acceptés : JPG, PNG";
     color: var(--c-gray) !important;
     font-family: var(--font-sans) !important;
     font-size: 0.78rem !important;
+    line-height: 1.4 !important;
 }
 
 [data-testid="stFileUploaderFile"] {
