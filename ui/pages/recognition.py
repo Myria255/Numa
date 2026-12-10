@@ -1,4 +1,4 @@
-"""Page 01 — Reconnaissance de billets FCFA."""
+"""Page de reconnaissance de billets FCFA."""
 
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def _validate_image(raw_bytes: bytes) -> bool:
 
 
 def _make_thumbnail_b64(raw_bytes: bytes) -> str:
-    """Crée une miniature légère JPEG en base64 pour l'historique de session."""
+    """Génère une miniature JPEG base64 pour l'historique de session."""
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
             thumb = img.convert("RGB")
@@ -72,7 +72,7 @@ def _make_thumbnail_b64(raw_bytes: bytes) -> str:
 
 
 def _run_prediction(raw_bytes: bytes, suffix: str) -> dict[str, Any]:
-    """Appelle predict_banknote sur un fichier temporaire supprimé systématiquement."""
+    """Exécute predict_banknote sur un fichier temporaire supprimé après usage."""
     safe_suffix = suffix if suffix in MIME_BY_SUFFIX else ".jpg"
     temp_path: Path | None = None
     try:
@@ -99,7 +99,7 @@ def _start_analysis() -> None:
 
 
 def _clear_uploaded_file() -> None:
-    """Réinitialise proprement le sélecteur de fichier et l'état d'analyse."""
+    """Incrémente la clé du file_uploader pour réinitialiser la sélection."""
     st.session_state.uploader_version = st.session_state.get("uploader_version", 0) + 1
     st.session_state.file_signature = None
     _reset_analysis_state()
@@ -151,7 +151,6 @@ def _render_result_panel(
 
 
 def render_page() -> None:
-    """Affiche la page principale de reconnaissance."""
     st.html(
         render_page_hero(
             title="Reconnaissance de billets",

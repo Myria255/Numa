@@ -1,4 +1,4 @@
-"""Icônes Lucide intégrées en SVG inline pour FCFA Vision.
+"""Icônes Lucide en SVG inline pour NUMA.
 
 Attribution : Lucide Icons (https://lucide.dev) — Licence ISC.
 """

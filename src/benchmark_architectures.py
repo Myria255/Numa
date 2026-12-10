@@ -185,7 +185,7 @@ def run_single_architecture(
     val_paths: list[Path],
 ) -> dict:
     """Entraîne, sauvegarde et évalue une architecture sur le split validation."""
-    print(f"\n==================== {arch_label} ====================")
+    print(f"\n {arch_label} ")
     tf.keras.backend.clear_session()
     tf.keras.utils.set_random_seed(SEED)
 

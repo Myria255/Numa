@@ -1,8 +1,7 @@
 
 import os
 
-# Désactive l'optimisation oneDNN avant tout import de TensorFlow
-# (résout la latence anormale de ~26 s sur batch=1 CPU Windows).
+# Désactive oneDNN avant l'import TensorFlow (évite une latence élevée sur batch=1 CPU Windows).
 os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 
 import sys
@@ -19,28 +18,21 @@ from src.preprocessing import (
 )
 
 
-# ==========================================
-# CONFIGURATION
-# ==========================================
+# Configuration
 
 BASE_DIR = Path(__file__).resolve().parent
-# Modèle candidat principal : ResNet50 (Phase 5, seed 42, padding 224x224)
-# Rollback MobileNetV2 v1 : MODEL_PATH = BASE_DIR / "models" / "fcfa_mobilenetv2.keras"
-#                           et PRESERVE_ASPECT_RATIO = False
 MODEL_PATH = BASE_DIR / "models" / "fcfa_resnet50.keras"
 CLASS_NAMES_PATH = BASE_DIR / "models" / "class_names.json"
 PRESERVE_ASPECT_RATIO = True
 
-# Seuil provisoire, à calibrer après les tests
+# Seuil minimal de confiance pour valider une prédiction
 CONFIDENCE_THRESHOLD = 0.70
 
 _MODEL_CACHE = None
 _INFER_FN_CACHE = None
 
 
-# ==========================================
-# CHARGEMENT DU MODELE
-# ==========================================
+# Chargement du modèle et cache d'inférence
 
 def load_model_and_classes():
 
@@ -89,9 +81,7 @@ def _get_infer_fn(model):
     return _INFER_FN_CACHE
 
 
-# ==========================================
-# PRETRAITEMENT DE L'IMAGE
-# ==========================================
+# Prétraitement de l'image
 
 def prepare_image(image_path, preserve_aspect_ratio=PRESERVE_ASPECT_RATIO):
 
@@ -103,9 +93,7 @@ def prepare_image(image_path, preserve_aspect_ratio=PRESERVE_ASPECT_RATIO):
     )
 
 
-# ==========================================
-# PREDICTION
-# ==========================================
+# Prédiction
 
 def predict_banknote(image_path):
 
@@ -151,9 +139,7 @@ def predict_banknote(image_path):
         }
 
 
-# ==========================================
-# EXECUTION
-# ==========================================
+# Exécution en ligne de commande
 
 if __name__ == "__main__":
 

@@ -1,4 +1,4 @@
-"""Page 02 — Historique des reconnaissances de la session."""
+"""Page d'historique des reconnaissances de la session."""
 
 from __future__ import annotations
 
@@ -23,7 +23,6 @@ FILTER_OPTIONS: list[str] = [
 
 
 def render_page() -> None:
-    """Affiche l'historique des analyses effectuées durant la session courante."""
     st.html(
         render_page_hero(
             title="Historique",

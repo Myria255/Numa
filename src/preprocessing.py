@@ -1,13 +1,4 @@
-"""Module centralisé de prétraitement d'images pour Numa.
 
-Garantit un prétraitement strictement identique entre l'entraînement,
-l'évaluation et l'inférence :
-- Correction de l'orientation EXIF (photos smartphones).
-- Conversion RGB.
-- Redimensionnement bilinéaire 224x224 (direct ou avec padding).
-- Conservation des valeurs float32 dans [0, 255] pour la couche
-  layers.Rescaling(1./127.5, offset=-1) intégrée au modèle MobileNetV2.
-"""
 
 from __future__ import annotations
 
@@ -23,7 +14,7 @@ IMAGE_SIZE: tuple[int, int] = (224, 224)
 
 @keras.saving.register_keras_serializable(package="numa")
 class OfficialResNet50Preprocess(tf.keras.layers.Layer):
-    """Prétraitement officiel ResNet50 intégré au modèle (RGB -> BGR + centrage Caffe)."""
+    """Normalisation ResNet50 (RGB -> BGR et centrage Caffe)."""
 
     def call(self, inputs):
         return tf.keras.applications.resnet50.preprocess_input(inputs)

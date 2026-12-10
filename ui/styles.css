@@ -43,9 +43,7 @@
     --shadow-md: 0 10px 28px rgba(18, 60, 50, 0.08);
 }
 
-/* =========================================================
-   BASE & SUPPRESSION CHROME STREAMLIT
-   ========================================================= */
+/* Base et nettoyage de l'interface Streamlit */
 
 html, body, [class*="css"] {
     font-family: var(--font-sans);
@@ -78,9 +76,7 @@ footer,
     padding-right: clamp(1rem, 3vw, 2rem) !important;
 }
 
-/* =========================================================
-   ANIMATIONS SOBRES & RESPECT PREFERS-REDUCED-MOTION
-   ========================================================= */
+/* Animations */
 
 @keyframes nmFadeUp {
     from { opacity: 0; transform: translateY(6px); }
@@ -109,9 +105,7 @@ footer,
     100% { transform: translateX(230%); }
 }
 
-/* =========================================================
-   HEADER SAAS COMPACT (STYLE NEXT.JS / TAILWIND)
-   ========================================================= */
+/* Header et navigation */
 
 .st-key-navbar_shell {
     background-color: var(--c-white);
@@ -202,9 +196,7 @@ footer,
     font-weight: 600 !important;
 }
 
-/* =========================================================
-   HERO COMPACT
-   ========================================================= */
+/* Hero */
 
 .nm-hero {
     display: flex;
@@ -259,9 +251,7 @@ footer,
     margin-left: 0.15rem;
 }
 
-/* =========================================================
-   LABELS DE COLONNE
-   ========================================================= */
+/* Labels de colonne */
 
 .nm-col-label {
     display: flex;
@@ -292,9 +282,7 @@ footer,
     color: var(--c-gray);
 }
 
-/* =========================================================
-   ZONE D'IMPORTATION (UPLOADER TAILWIND-LIKE)
-   ========================================================= */
+/* Zone d'importation */
 
 .nm-drop-hint {
     display: flex;
@@ -409,9 +397,7 @@ footer,
     padding: 0.15rem !important;
 }
 
-/* =========================================================
-   BOUTONS PRINCIPAUX & SECONDAIRES
-   ========================================================= */
+/* Boutons */
 
 .stButton > button[kind="primary"] {
     width: 100%;
@@ -465,9 +451,7 @@ footer,
     color: var(--c-brown) !important;
 }
 
-/* =========================================================
-   APERÇU PHOTOGRAPHIQUE
-   ========================================================= */
+/* Aperçu photographique */
 
 .nm-preview {
     margin-top: 0.5rem;
@@ -539,9 +523,7 @@ footer,
     font-weight: 500;
 }
 
-/* =========================================================
-   CARTE DE RÉSULTAT SAAS
-   ========================================================= */
+/* Carte de résultat */
 
 .nm-result {
     position: relative;
@@ -795,9 +777,7 @@ footer,
     margin: 0;
 }
 
-/* =========================================================
-   HISTORIQUE SAAS (KPI + LISTE + CONFIRMATION)
-   ========================================================= */
+/* Historique */
 
 .nm-kpi-grid {
     display: grid;
@@ -918,9 +898,7 @@ footer,
     color: var(--c-brown);
 }
 
-/* =========================================================
-   PIED DE PAGE AVEC LOGO NUMA
-   ========================================================= */
+/* Pied de page */
 
 .nm-footer {
     margin-top: 1.65rem;
@@ -947,9 +925,7 @@ footer,
     font-weight: 800;
 }
 
-/* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
+/* Responsive */
 
 @media (max-width: 767px) {
     [data-testid="stHorizontalBlock"] {

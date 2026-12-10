@@ -13,7 +13,7 @@ def main():
     total = 0
     errors = []
 
-    print("\n===== VALIDATION DU DATASET FCFA =====\n")
+    print("\nValidation du dataset FCFA\n")
 
     for split in SPLITS:
         print(f"\n--- {split.upper()} ---")
@@ -55,7 +55,7 @@ def main():
         print(f"Total {split} : {split_total}")
         total += split_total
 
-    print("\n===== BILAN =====")
+    print("\nBilan")
     print(f"Total des images : {total}")
 
     if errors:

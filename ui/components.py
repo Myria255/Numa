@@ -1,4 +1,4 @@
-"""Composants HTML/SVG SaaS premium pour l'interface NUMA."""
+"""Composants HTML et SVG de l'interface NUMA."""
 
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ DENOMINATION_NAMES: dict[str, str] = {
 }
 
 
+# Logo et en-tête
 def numa_logo_svg(size: int = 30) -> str:
-    """Symbole SVG NUMA : cadre de billet inséré dans un viseur de reconnaissance optique."""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
         'viewBox="0 0 36 36" fill="none" aria-hidden="true">'
@@ -35,7 +35,6 @@ def numa_logo_svg(size: int = 30) -> str:
 
 
 def _scan_idle_svg() -> str:
-    """Icône de reconnaissance visuelle pour l'état d'attente."""
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="68" height="46" viewBox="0 0 84 58" '
         'fill="none" aria-hidden="true">'
@@ -52,7 +51,6 @@ def _scan_idle_svg() -> str:
 
 
 def render_brand_lockup() -> str:
-    """Logo compact et nom NUMA pour le header SaaS."""
     return (
         '<div class="nm-brand">'
         f'  <span class="nm-logo-svg">{numa_logo_svg(30)}</span>'
@@ -62,7 +60,6 @@ def render_brand_lockup() -> str:
 
 
 def render_scope_badge() -> str:
-    """Indication discrète UEMOA / BCEAO."""
     globe = render_icon("globe", size=12, stroke_width=2.0)
     return (
         '<div class="nm-scope-wrap">'
@@ -76,7 +73,6 @@ def render_page_hero(
     subtitle: str,
     show_denominations: bool = False,
 ) -> str:
-    """Hero compact avec étiquettes discrètes des 5 dénominations."""
     denoms_html = ""
     if show_denominations:
         tags = "".join(f'<span class="nm-denom-tag">{d}</span>' for d in DENOMINATIONS)
@@ -96,8 +92,8 @@ def render_page_hero(
     )
 
 
+# Zone d'importation et aperçu
 def render_col_label(icon_name: str, text: str, right_text: str = "") -> str:
-    """En-tête minimaliste de colonne."""
     icon = render_icon(icon_name, size=14, stroke_width=2.0)
     right_html = f'<span class="nm-col-formats">{html.escape(right_text)}</span>' if right_text else ""
     return (
@@ -109,7 +105,6 @@ def render_col_label(icon_name: str, text: str, right_text: str = "") -> str:
 
 
 def render_drop_hint() -> str:
-    """Indication courte d'importation au-dessus du sélecteur natif Streamlit."""
     icon = render_icon("image-up", size=16, stroke_width=1.9)
     return (
         '<div class="nm-drop-hint">'
@@ -129,7 +124,6 @@ def render_image_preview(
     filesize: str = "",
     is_analyzing: bool = False,
 ) -> str:
-    """Prévisualisation fidèle de l'image importée avec effet scan pendant l'analyse."""
     safe_name = html.escape(filename)
     file_icon = render_icon("file-image", size=13, stroke_width=1.9)
     size_html = f'<span>{html.escape(filesize)}</span>' if filesize else ""
@@ -155,8 +149,8 @@ def render_image_preview(
     )
 
 
+# États du panneau de résultat
 def render_empty_result(has_image: bool = False) -> str:
-    """État avant analyse."""
     title = "Prêt pour l'analyse" if has_image else "En attente d'analyse"
     desc = (
         "Cliquez sur « Analyser le billet » pour lancer la reconnaissance."
@@ -175,7 +169,6 @@ def render_empty_result(has_image: bool = False) -> str:
 
 
 def render_analyzing_result() -> str:
-    """État pendant l'analyse."""
     return (
         '<section class="nm-result" aria-live="polite" aria-busy="true">'
         '  <div class="nm-center">'
@@ -192,7 +185,6 @@ def render_detected_result(
     image_b64: str = "",
     mime_type: str = "image/jpeg",
 ) -> str:
-    """Carte de résultat confirmé avec valeur dominante et miniature nette."""
     safe_denom = html.escape(denomination)
     pct = max(0.0, min(100.0, confidence * 100.0))
     pct_text = f"{pct:.2f} %"
@@ -241,7 +233,6 @@ def render_detected_result(
 
 
 def render_low_confidence_result(confidence: float) -> str:
-    """État d'avertissement lorsque la confiance est insuffisante."""
     camera_icon = render_icon("camera", size=14, stroke_width=2.0)
     pct_text = f"{max(0.0, min(100.0, confidence * 100.0)):.2f} %"
     return (
@@ -261,7 +252,6 @@ def render_low_confidence_result(confidence: float) -> str:
 
 
 def render_error_result(title: str, message: str) -> str:
-    """État d'erreur sobre."""
     alert_icon = render_icon("alert-circle", size=14, stroke_width=2.0)
     return (
         '<section class="nm-result nm-result--warn" role="alert">'
@@ -275,8 +265,8 @@ def render_error_result(title: str, message: str) -> str:
     )
 
 
+# Historique et pied de page
 def render_history_kpis(history: list[dict[str, Any]]) -> str:
-    """Indicateurs factuels calculés strictement à partir de l'historique en session."""
     total = len(history)
     detected = sum(1 for item in history if item.get("status") == "detected")
     avg_conf = (
@@ -303,7 +293,6 @@ def render_history_kpis(history: list[dict[str, Any]]) -> str:
 
 
 def render_history_item(entry: dict[str, Any]) -> str:
-    """Ligne moderne d'historique."""
     thumb_html = (
         f'<img class="nm-row-thumb" src="data:{entry["mime"]};base64,{entry["thumb_b64"]}" '
         f'alt="Miniature {html.escape(entry["filename"])}" />'
@@ -338,7 +327,6 @@ def render_history_item(entry: dict[str, Any]) -> str:
 
 
 def render_footer() -> str:
-    """Pied de page SaaS minimaliste intégrant le logo NUMA."""
     return (
         '<footer class="nm-footer">'
         '  <span class="nm-footer-brand">'

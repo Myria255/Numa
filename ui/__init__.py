@@ -1,1 +1,1 @@
-"""Modules d'interface pour FCFA Vision."""
+"""Modules d'interface de NUMA."""
