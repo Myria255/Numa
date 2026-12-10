@@ -1,4 +1,4 @@
-# NUMA — Rapport des résultats expérimentaux
+# NUMA : Rapport des résultats expérimentaux
 
 ## 1. Objectif
 

@@ -1,4 +1,4 @@
-# NUMA — Reconnaissance intelligente des billets FCFA
+# NUMA : Reconnaissance intelligente des billets FCFA
 
 ## Présentation
 
